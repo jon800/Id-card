@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Manan</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--text:#000;--mute:#6f6a5c;--line:#e9e2cc;--gold:#c9a227;--light:#f1d98a;--head:#000;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#141414;--text:#fff;--mute:#aca691;--line:#322d1d;--head:#c9a227;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 12px;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif}
+main{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:20px;overflow:hidden}
+header{background:#000;color:#fff;text-align:center;padding:40px 18px 32px;border-bottom:4px solid var(--gold)}
+header p{margin:0;font:400 17px Georgia,serif;color:var(--light)}
+h1{margin:0;font:700 32px/1.2 Georgia,serif}
+h1::after{content:"";display:block;width:56px;height:2px;margin:14px auto;background:var(--gold)}
+.row>button:last-child{margin-right:46px}
+section{padding:0 14px 8px}
+h2{font:700 19px Georgia,serif;color:var(--head);margin:20px 0 4px}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.ico{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#000;color:var(--light);border:1px solid var(--gold);font-weight:700;font-size:13px}
+.val{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+small{display:block;color:var(--mute);font-size:12px}
+.btn{display:grid;place-items:center;border:1px solid var(--gold);background:#000;color:var(--light);border-radius:8px;min-height:38px;min-width:38px;padding:6px 10px;font:600 13px system-ui;text-decoration:none;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:0;transform:translateX(-50%);margin-bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#000;padding:10px 18px;border-radius:30px;font-weight:600;white-space:nowrap}
+#toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Abdul Manan</h1><p>Import Export Business</p></header>
+<section><h2>Message me</h2>
+<div class="row"><span class="ico">WA</span><div class="val"><small>WhatsApp</small>03333605213</div><button class="btn" data-copy="03333605213" data-label="WhatsApp">Copy</button><a class="btn" href="https://wa.me/923333605213" target="_blank" rel="noopener" aria-label="Open WhatsApp">↗</a></div>
+<div class="row"><span class="ico">WC</span><div class="val"><small>WeChat ID</small>mananachakzei</div><button class="btn" data-copy="mananachakzei" data-label="WeChat ID">Copy</button></div>
+<div class="row"><span class="ico">f</span><div class="val"><small>Facebook</small>03333605213</div><button class="btn" data-copy="03333605213" data-label="Facebook">Copy</button></div>
+</section>
+<section><h2>Find me</h2>
+<div class="row"><span class="ico">☎︎</span><div class="val"><small>Phone</small>03008087871</div><button class="btn" data-copy="03008087871" data-label="Phone">Copy</button><a class="btn" href="tel:+923008087871" aria-label="Call">↗</a></div>
+<div class="row"><span class="ico">@</span><div class="val"><small>Email</small>almanan333@<wbr>gmail.com</div><button class="btn" data-copy="almanan333@gmail.com" data-label="Email">Copy</button><a class="btn" href="mailto:almanan333@gmail.com" aria-label="Send email">↗</a></div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+let timer;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  const v=b.dataset.copy;let ok=true;
+  try{await navigator.clipboard.writeText(v)}
+  catch(e){const t=document.createElement('textarea');t.value=v;t.readOnly=true;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+  const el=document.getElementById('toast');
+  el.textContent=ok?b.dataset.label+' copied ✓':'Press and hold the text to copy';
+  el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2200);
+});
+</script>
+</body>
+</html>
